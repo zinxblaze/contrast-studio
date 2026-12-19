@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check text and background color contrast against WCAG 2.2 AA and AAA thresholds. Runs entirely in your browser.">
+  <meta name="theme-color" content="#101827">
+  <title>Contrast Studio · WCAG Contrast Checker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/contrast.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Contrast Studio home"><span class="brand-mark">Aa</span> Contrast Studio</a>
+      <span class="privacy">Offline · No uploads · No tracking</span>
+    </header>
+    <section class="intro" id="top">
+      <p class="eyebrow">ACCESSIBILITY TOOL</p>
+      <h1>Make every color combination count.</h1>
+      <p class="lede">Check text against its background using the WCAG contrast formula. The calculation stays in this browser.</p>
+    </section>
+    <section class="workspace" aria-labelledby="workspace-title">
+      <div class="panel controls">
+        <div class="panel-heading"><div><p class="eyebrow">COLOR PAIR</p><h2 id="workspace-title">Choose your colors</h2></div><button class="quiet-button" id="swap" type="button">Swap ↔</button></div>
+        <div class="color-row">
+          <label class="color-control" for="foreground"><span class="color-label">Text color</span><span class="picker-line"><input id="foreground" type="color" value="#172033"><input id="foreground-hex" class="hex-input" type="text" value="#172033" spellcheck="false" aria-label="Text color hexadecimal value"></span></label>
+          <label class="color-control" for="background"><span class="color-label">Background color</span><span class="picker-line"><input id="background" type="color" value="#ffffff"><input id="background-hex" class="hex-input" type="text" value="#FFFFFF" spellcheck="false" aria-label="Background color hexadecimal value"></span></label>
+        </div>
+        <div class="presets"><span>Quick pairs</span><button type="button" data-preset="#172033,#ffffff">Ink / white</button><button type="button" data-preset="#ffffff,#172033">White / ink</button><button type="button" data-preset="#ffffff,#2457d6">White / blue</button><button type="button" data-preset="#555555,#f4e7c5">Slate / cream</button></div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="panel result-panel">
+        <div class="panel-heading"><div><p class="eyebrow">LIVE PREVIEW</p><h2>Sample text</h2></div><span class="ratio-label">CONTRAST RATIO</span></div>
+        <div id="sample" class="sample" aria-label="Example text using the selected colors"><strong>Readable by design.</strong><p>The quick brown fox jumps over the lazy dog. 0123456789</p><small>Small text preview</small></div>
+        <div class="ratio-display"><span id="ratio">—</span><span>calculated ratio</span></div>
+        <ul id="results" class="checks" aria-label="WCAG contrast results"></ul>
+      </div>
+    </section>
+    <section class="panel export-panel">
+      <div class="panel-heading"><div><p class="eyebrow">READY TO USE</p><h2>CSS variables</h2></div><button class="primary-button" id="copy-css" type="button">Copy CSS</button></div>
+      <textarea id="css-output" readonly rows="2" aria-label="CSS color variables"></textarea>
+    </section>
+    <footer><p>Uses WCAG 2.2 contrast thresholds. AA: 4.5:1 for normal text and 3:1 for large text. AAA: 7:1 and 4.5:1 respectively.</p><p><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum">W3C: Contrast (Minimum)</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced">W3C: Contrast (Enhanced)</a></p></footer>
+  </main>
+</body>
+</html>

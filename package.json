@@ -1,0 +1,8 @@
+{
+  "name": "contrast-studio",
+  "version": "1.0.0",
+  "description": "A dependency-free, offline WCAG text contrast checker.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
