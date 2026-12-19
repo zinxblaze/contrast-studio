@@ -2,7 +2,7 @@
 
 A small, dependency-free WCAG text contrast checker. Pick foreground and background colors, preview real text, and see AA/AAA results immediately.
 
-**[Open the app](https://zinxblaze.github.io/contrast-studio/)** · No account, upload, analytics, or external runtime dependency.
+**[Open the app](https://contrast-studio-7oh.pages.dev/)** · No account, upload, analytics, or external runtime dependency.
 
 ## Run locally
 
