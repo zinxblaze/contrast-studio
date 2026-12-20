@@ -28,3 +28,11 @@ test("evaluates AA and AAA thresholds without rounding the decision", () => {
   assert.equal(weak.aaaNormal, false);
   assert.equal(weak.aaaLarge, false);
 });
+
+test("AA adjustment works on light, dark and midtone surfaces", () => {
+  const { suggestForeground } = require("../src/contrast.js");
+  for (const bg of ["#fff", "#000", "#777", "#1a6"]) {
+    assert.ok(evaluate(suggestForeground(bg, bg), bg).aaNormal);
+  }
+  assert.equal(suggestForeground("#123", "#fff"), "#112233");
+});

@@ -43,3 +43,5 @@ This checks color-pair contrast only. It does not audit an entire page, image te
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+When normal text fails AA, choose **Adjust text to AA** to keep the background and move the foreground toward white or black. The tool compares the two passing candidates by RGB distance. It checks full precision and rounds the displayed ratio down.

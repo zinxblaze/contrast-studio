@@ -48,5 +48,26 @@
     };
   }
 
-  return { parseHex, relativeLuminance, contrastRatio, evaluate };
+  function suggestForeground(first, second) {
+    const original = parseHex(first);
+    const background = parseHex(second);
+    // Compare both ramps in sRGB and keep the smaller RGB distance.
+    let best = null;
+    let distance = Infinity;
+    for (const target of [0, 255]) {
+      for (let step = 0; step <= 255; step++) {
+        const rgb = original.map(c => Math.round(c + (target - c) * step / 255));
+        if (contrastRatio(rgb, background) < 4.5) continue;
+        const delta = rgb.reduce((sum, c, i) => sum + (c - original[i]) ** 2, 0);
+        if (delta < distance) {
+          distance = delta;
+          best = "#" + rgb.map(c => c.toString(16).padStart(2, "0")).join("");
+        }
+        break;
+      }
+    }
+    return best;
+  }
+
+  return { suggestForeground, parseHex, relativeLuminance, contrastRatio, evaluate };
 });

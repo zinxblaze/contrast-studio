@@ -23,7 +23,10 @@
     sample.style.backgroundColor = background.value;
     try {
       const report = ContrastStudio.evaluate(foreground.value, background.value);
-      ratio.textContent = `${report.ratio.toFixed(2)}:1`;
+      $("#copy-css").disabled = false;
+      $("#swap").disabled = false;
+      $("#fix").hidden = report.aaNormal;
+      ratio.textContent = `${(Math.floor(report.ratio * 100) / 100).toFixed(2)}:1`;
       results.innerHTML = "";
       const checks = [
         ["AA · normal text", report.aaNormal],
@@ -51,22 +54,34 @@
     }
   }
 
-  function syncHex(input, picker) {
+  function syncHex() {
     try {
-      const rgb = ContrastStudio.parseHex(input.value);
-      const normalized = `#${rgb.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
-      picker.value = normalized;
-      input.value = normalized.toUpperCase();
+      const colors = [foregroundHex, backgroundHex].map(input =>
+        "#" + ContrastStudio.parseHex(input.value).map(v => v.toString(16).padStart(2, "0")).join(""));
+      [foreground.value, background.value] = colors;
       update();
     } catch (error) {
+      ratio.textContent = "—";
+      results.replaceChildren();
+      output.value = "";
+      $("#copy-css").disabled = true;
+      $("#swap").disabled = true;
+      $("#fix").hidden = true;
       setStatus(error.message, true);
     }
   }
 
-  foreground.addEventListener("input", update);
-  background.addEventListener("input", update);
-  foregroundHex.addEventListener("change", () => syncHex(foregroundHex, foreground));
-  backgroundHex.addEventListener("change", () => syncHex(backgroundHex, background));
+  for (const [input, picker] of [[foregroundHex, foreground], [backgroundHex, background]]) {
+    picker.addEventListener("input", () => {
+      input.value = picker.value;
+      syncHex();
+    });
+    input.addEventListener("change", syncHex);
+  }
+  $("#fix").addEventListener("click", () => {
+    foreground.value = ContrastStudio.suggestForeground(foreground.value, background.value);
+    update();
+  });
   $("#swap").addEventListener("click", () => {
     const previous = foreground.value;
     foreground.value = background.value;
